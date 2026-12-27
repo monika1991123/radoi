@@ -1,0 +1,23 @@
+[Unit]
+Description=Offline Morning Radio speech cache
+After=morning-radio.service
+
+[Service]
+Type=oneshot
+User=ec2-user
+WorkingDirectory=/home/ec2-user/morning-radio
+Environment=OPENBLAS_NUM_THREADS=1 MALLOC_ARENA_MAX=1 OMP_NUM_THREADS=1
+ExecCondition=/usr/bin/awk '/^(MemAvailable|SwapFree):/ {m+=$2} END {exit (m<512000)}' /proc/meminfo
+ExecStart=/home/ec2-user/voice-audition/env/bin/python -B zipvoice.py
+UMask=0077
+Nice=19
+CPUQuota=45%
+MemoryMax=420M
+MemorySwapMax=160M
+OOMScoreAdjust=900
+TimeoutStartSec=150min
+ProtectSystem=strict
+ReadWritePaths=/home/ec2-user/morning-radio/cache
+PrivateNetwork=yes
+NoNewPrivileges=yes
+LimitCORE=0

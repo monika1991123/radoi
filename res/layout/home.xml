@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#F9F7EF">
+    <LinearLayout android:id="@+id/controls" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:background="#103E3A" android:paddingHorizontal="10dp" android:paddingTop="4dp">
+        <TextView android:id="@+id/level" android:layout_width="match_parent"
+            android:layout_height="40dp" android:gravity="center" android:text="媒体音量"
+            android:labelFor="@+id/volume" android:textColor="#FFFFFF" android:textStyle="bold"
+            android:maxLines="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="13dp"
+            android:autoSizeMaxTextSize="20sp" android:autoSizeStepGranularity="1dp"/>
+        <SeekBar android:id="@id/volume" android:layout_width="match_parent"
+            android:layout_height="48dp" android:paddingHorizontal="18dp" android:paddingVertical="0dp"
+            android:minHeight="10dp" android:maxHeight="10dp" android:saveEnabled="false"
+            android:layoutDirection="ltr" android:contentDescription="系统媒体音量，向右滑动调高"
+            android:splitTrack="false" android:thumbOffset="13dp" android:thumb="@drawable/volume_knob"
+            android:progressDrawable="@drawable/volume_track" android:background="@null"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button style="@style/Transport" android:id="@+id/play" android:text="播放"/>
+            <Button style="@style/Transport" android:id="@+id/pause" android:layout_weight="2" android:text="暂停/续播"/>
+            <Button style="@style/Transport" android:id="@+id/next" android:text="下条"/>
+            <Button style="@style/Transport" android:id="@+id/stop" android:text="停止"/>
+        </LinearLayout>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:id="@+id/page" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="32dp"/>
+    </ScrollView>
+</LinearLayout>

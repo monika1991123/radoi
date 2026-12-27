@@ -1,0 +1,2 @@
+export HOME="$PWD" TMPDIR="$PWD/tmp" JAVA_HOME="$PWD/jdk" PATH="$PWD/jdk/bin:$PWD/android-14:$PATH"
+export JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:-UsePerfData -Xms8m -Xmx84m -Xss512k -XX:ReservedCodeCacheSize=16m -Djava.io.tmpdir=$TMPDIR -Duser.home=$HOME"

@@ -1,0 +1,25 @@
+[Unit]
+Description=Private morning radio
+After=network.target
+RequiresMountsFor=/home/ec2-user/morning-radio
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/home/ec2-user/morning-radio
+Environment=HOME=/home/ec2-user/morning-radio TMPDIR=/home/ec2-user/morning-radio/tmp
+ExecStart=/usr/bin/python3 -I -Bu radio.py
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+MemoryMax=80M
+Nice=10
+ProtectSystem=strict
+ReadWritePaths=/home/ec2-user/morning-radio/cache
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

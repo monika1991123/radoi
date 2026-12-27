@@ -1,0 +1,10 @@
+[Unit]
+Description=Precompute morning speech after the Beijing midnight edition
+
+[Timer]
+OnCalendar=*-*-* 00,01,02,03,04:35:00 Asia/Shanghai
+AccuracySec=1min
+Unit=morning-zipvoice.service
+
+[Install]
+WantedBy=timers.target
