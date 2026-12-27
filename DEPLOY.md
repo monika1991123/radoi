@@ -43,3 +43,11 @@ echo 'bcb3b970e384161c4d634f0bb9e999ff1c471b34c9bc0b1049a5014065ed3cc0  vocos.on
 将 JDK 17 安装在 jdk/，将 Android SDK Platform 34 和 Build Tools 34 解压至 android-34/ 和 android-14/。从 Maven Central 获取 com.github.mwiede:jsch:2.28.9，从 Google Maven 获取 com.android.tools:r8:9.6.3，分别放入 lib/jsch.jar 和 lib/r8.jar，执行 sha256sum -c lib/jsch.sha256。原应用升级需私下恢复 release.p12、signing.pass，独立分支自行签名时同步修改 build.sh、publish.py 和 src/Release.java 的证书摘要，不能覆盖安装原版。
 
 执行 bash build.sh，复查 APK 文件列表、DEX、签名、版本和 SHA-256。bash publish.sh 仅更新配对设备的私有下载通道。GitHub 登录后先确认目标、可见性、权限、现有分支和历史。已有项目在远端分支基础上整合，禁止覆盖原内容。每次提交核查 git diff --cached 和历史，正常推送并核对提交号。GitHub Release 只附审核过的 MorningRadio.apk 和 MorningRadio.apk.sha256。不要附带工作目录、私有音频或签名材料。
+
+## 换机恢复与验收
+
+1. 从公开仓库检出已核对的提交。源码与发布包不能恢复签名私钥、音色或服务凭据。先在可信设备上核对私有文件的 SHA-256，私有目录使用 0700，文件使用 0600。签名库与口令分开加密保存，只在构建机使用。恢复已有的 short.wav 和 prompt.txt 时跳过截取步骤。
+2. 沿用上文默认目录和账户。按需恢复令牌或生成新令牌，重新配置 API 密钥。检查服务单元中的路径和运行账户。执行 python3 -B -m unittest，部署后确认主服务正常、监听仅限回环、夜间定时器已启用。避免两机同时付费生成。
+3. 通过独立可信渠道核对新机 SSH 主机公钥，再按 README 逐台重新配对。保留管理员登录，勿复制旧机主机私钥或覆盖授权文件。先验证只读设备能取稿且无法更改密钥，再单独授权管理设备。
+4. 在北京时间预取前检查前一天的完整稿。按同一 revision 核对每段音频是否齐全、可解码，并在真机上验证预取、锁屏闹钟与断网播放。缺段时手机可能降级到本地语音，听到声音不能证明整期离线合成成功。
+5. 从同一 Release 下载 APK 和摘要文件，在下载目录运行 sha256sum -c MorningRadio.apk.sha256，并用 apksigner verify --print-certs MorningRadio.apk 比对构建脚本固定的证书摘要。需要恢复应用内更新时，按 README 重新发布到私有通道并验证手机查询结果。
